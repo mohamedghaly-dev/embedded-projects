@@ -2,19 +2,19 @@
 
 #define ServoPin 9
 
-Servo Bor3y;
+Servo servo1;
 
 void setup() {
-  Bor3y.attach(ServoPin);
+  servo1.attach(ServoPin);
 }
 
 void loop() {
-  Bor3y.write(0);
+  servo1.write(0);
   delay(1000);
 
-  Bor3y.write(90);
+  servo1.write(90);
   delay(1000);
 
-  Bor3y.write(180);
+  servo1.write(180);
   delay(1000);
 }
