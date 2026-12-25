@@ -8,4 +8,4 @@ A WiFi-controlled car with four motors, one on each wheel, wired as two pairs. T
 
 [Full video](car-driving.mp4)
 
-Put your WiFi name, WiFi password and Blynk auth token in the three placeholders at the top of the sketch before uploading.
+Put the Blynk template ID, the Blynk auth token, your WiFi name and your WiFi password in the four placeholders at the top of the sketch before uploading.
