@@ -1,6 +1,6 @@
 # Microcontroller Projects
 
-Small projects I have built, organised by platform and chip. Each folder has the source, the schematic or the Tinkercad link, and a short note on what it does.
+Small projects I have built, organised by platform and chip. Each folder has the source and a short note on what it does, with a schematic, a photo, a demo video or a Tinkercad link where I have one.
 
 | Platform | Projects |
 | --- | --- |
