@@ -16,6 +16,9 @@ const int IN4 = 33;
 const int ENB = 32;
 
 int motorSpeed = 190;
+int deadzone = 200;
+int joyX = 0;
+int joyY = 0;
 
 void stopMotors() {
   digitalWrite(IN1, LOW);
@@ -62,24 +65,28 @@ void turnRight() {
   analogWrite(ENB, motorSpeed);
 }
 
+void drive() {
+  if (joyY > deadzone) {
+    moveForward();
+  } else if (joyY < -deadzone) {
+    moveBackward();
+  } else if (joyX > deadzone) {
+    turnRight();
+  } else if (joyX < -deadzone) {
+    turnLeft();
+  } else {
+    stopMotors();
+  }
+}
+
 BLYNK_WRITE(V0) {
-  if (param.asInt()) moveForward();
-  else stopMotors();
+  joyX = param.asInt();
+  drive();
 }
 
 BLYNK_WRITE(V1) {
-  if (param.asInt()) moveBackward();
-  else stopMotors();
-}
-
-BLYNK_WRITE(V2) {
-  if (param.asInt()) turnRight();
-  else stopMotors();
-}
-
-BLYNK_WRITE(V3) {
-  if (param.asInt()) turnLeft();
-  else stopMotors();
+  joyY = param.asInt();
+  drive();
 }
 
 BLYNK_WRITE(V4) {
